@@ -163,6 +163,10 @@ No. Padlark makes no network requests. Programs you run in its terminal are your
 ### Is it free?
 Yes. It is free and open source, with nothing to buy.
 
+## Who made this
+
+Made by [Rajesh Kumar](https://github.com/imrajeshkr) ([LinkedIn](https://www.linkedin.com/in/rajesh-kumar-5531811b3)). If Padlark is useful to you, a star helps other people find it, and [a report of what breaks](https://github.com/imrajeshkr/padlark/issues/new) helps even more.
+
 ## Credits and licences
 
 - Padlark is released under the [MIT License](LICENSE).

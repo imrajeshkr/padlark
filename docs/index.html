@@ -17,7 +17,8 @@
 <meta property="og:image:alt" content="A laptop with a key held and a finger on the edge of the trackpad, the volume on its screen, and a music player open at the notch">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#1b1b1c">
-<link rel="icon" href="data:,">
+<meta name="author" content="Rajesh Kumar">
+<link rel="icon" type="image/png" href="images/icon.png">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -32,6 +33,13 @@
  "processorRequirements": "Apple silicon",
  "isAccessibleForFree": true,
  "license": "https://opensource.org/license/mit",
+ "author": {
+  "@type": "Person",
+  "name": "Rajesh Kumar",
+  "url": "https://github.com/imrajeshkr",
+  "image": "https://imrajeshkr.github.io/padlark/images/rajesh.jpg",
+  "sameAs": ["https://github.com/imrajeshkr", "https://www.linkedin.com/in/rajesh-kumar-5531811b3"]
+ },
  "offers": {
   "@type": "Offer",
   "price": "0",
@@ -131,7 +139,7 @@
 :root{color-scheme:dark;--bg:#1b1b1c;--tile:#29292b;--line:#3b3b3e;--text:#f5f5f5;--dim:#b4b4b8}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--text);font:17px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-main,footer{max-width:760px;margin:auto;padding:0 24px}
+.top,main,footer{max-width:760px;margin:auto;padding:0 24px}
 h1{font-size:clamp(34px,7vw,52px);line-height:1.1;letter-spacing:-.02em;margin:72px 0 16px}
 h2{font-size:26px;margin:56px 0 12px}
 h3{font-size:18px;margin:26px 0 4px}
@@ -149,10 +157,37 @@ ul,ol{padding-left:22px}
 pre{overflow-x:auto;background:var(--tile);border:1px solid var(--line);border-radius:12px;padding:16px;font-size:14px}
 code{font-family:ui-monospace,Menlo,monospace}
 footer{margin-top:64px;padding-top:24px;padding-bottom:48px;border-top:1px solid var(--line)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:20px;font-size:15px}
+.top a{display:inline-flex;align-items:center;gap:9px;min-height:44px;text-decoration:none}
+.top a:hover{text-decoration:underline}
+.top nav{display:flex;gap:22px}
+.top img{width:30px;height:30px;border-radius:50%}
+.top .brand{font-weight:600}
+.top .brand img{border-radius:8px}
+.card{background:var(--tile);border:1px solid var(--line);border-radius:16px;padding:24px}
+.me{display:flex;gap:20px;align-items:flex-start}
+.me img{flex:none;width:72px;height:72px;border-radius:50%}
+.me h3{margin:0 0 4px}
+.links{display:flex;flex-wrap:wrap;gap:4px 22px;margin:0}
+.links a{display:inline-flex;align-items:center;min-height:44px}
+.help{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.help a{display:block;padding:18px 20px;text-decoration:none}
+.help a:hover{border-color:#77777c}
+.help b{display:block;margin-bottom:4px}
+.help span{display:block;color:var(--dim);font-size:15px;line-height:1.5}
+@media (max-width:640px){.help{grid-template-columns:1fr}}
+@media (max-width:480px){.me{flex-direction:column;gap:14px}.top nav{gap:16px}}
 </style>
 </head>
 <body>
-<main>
+<header class="top">
+<a class="brand" href="#top"><img src="images/icon.png" alt="" width="30" height="30">Padlark</a>
+<nav aria-label="Main">
+<a href="#maker"><img src="images/rajesh.jpg" alt="" width="30" height="30">by Rajesh Kumar</a>
+<a href="https://github.com/imrajeshkr/padlark">GitHub</a>
+</nav>
+</header>
+<main id="top">
 <h1>Control your Mac from the trackpad and the notch</h1>
 <p class="lead">Padlark is a free, open source menu bar app for macOS. Hold a key and the MacBook trackpad becomes a control pad for volume, brightness and music. It also adds a panel at the notch with a music player, a timer, files, notes and a terminal.</p>
 <p><a class="button" href="https://github.com/imrajeshkr/padlark">Get the source on GitHub</a></p>
@@ -248,6 +283,24 @@ scripts/install.sh</code></pre>
 <p>No. Padlark makes no network requests. Programs you run in its terminal are your own and may use the network.</p>
 <h3>Is it free?</h3>
 <p>Yes. It is free and open source, with nothing to buy.</p>
+
+<h2 id="maker">Who made this</h2>
+<div class="card me">
+<img src="images/rajesh.jpg" alt="Rajesh Kumar" width="72" height="72">
+<div>
+<h3>Rajesh Kumar</h3>
+<p>I build mobile and web apps, several with AI features, in Flutter, Kotlin, TypeScript and Python. Padlark is my Mac app, written in Swift.</p>
+<p>Also mine: <a href="https://github.com/imrajeshkr/LOAD">LOAD</a>, a strength training coach, and <a href="https://github.com/imrajeshkr/backlog-nudge">Backlog Nudge</a>, an Android app that notices a long scroll and offers one thing you meant to do.</p>
+<p class="links"><a href="https://github.com/imrajeshkr">GitHub</a><a href="https://www.linkedin.com/in/rajesh-kumar-5531811b3">LinkedIn</a></p>
+</div>
+</div>
+
+<h2 id="help">Help Padlark</h2>
+<div class="help">
+<a class="card" href="https://github.com/imrajeshkr/padlark"><b>Star it on GitHub</b><span>It helps other people find it.</span></a>
+<a class="card" href="https://github.com/imrajeshkr/padlark/issues/new"><b>Tell me what breaks</b><span>Reports from other Macs and trackpads help most.</span></a>
+<a class="card" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fimrajeshkr.github.io%2Fpadlark%2F"><b>Share it</b><span>Post it on LinkedIn for someone who would use it.</span></a>
+</div>
 </main>
 <footer>
 <p>Padlark is released under the MIT License and includes mediaremote-adapter, copyright (c) 2025 Jonas van den Berg and contributors, under the BSD 3-Clause License.</p>
