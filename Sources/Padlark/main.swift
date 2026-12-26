@@ -95,6 +95,11 @@ if let flag = CommandLine.arguments.firstIndex(of: "--render-docs"), CommandLine
     exit(0)
 }
 
+if let flag = CommandLine.arguments.firstIndex(of: "--render-pages"), CommandLine.arguments.count > flag + 1 {
+    MainActor.assumeIsolated { renderDocs(to: URL(fileURLWithPath: CommandLine.arguments[flag + 1]), pages: true) }
+    exit(0)
+}
+
 // A mistyped or unknown option must not start a second copy of the app.
 if let option = CommandLine.arguments.dropFirst().first, option.hasPrefix("--") {
     print("unknown option or missing value: \(option)")

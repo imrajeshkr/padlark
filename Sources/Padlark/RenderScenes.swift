@@ -26,7 +26,7 @@ struct Scene {
     }
 
     let pieces: ScenePieces
-    private let desktop = Scene.desktop()
+    let desktop = Scene.desktop()
 
     init(_ pieces: ScenePieces) { self.pieces = pieces }
 
@@ -76,7 +76,7 @@ struct Scene {
     }
 
     /// The screen's contents with Padlark's panel, hanging from its top edge.
-    private func show(_ screen: CGRect, _ scale: CGFloat, _ panel: NSImage) {
+    func show(_ screen: CGRect, _ scale: CGFloat, _ panel: NSImage) {
         desktop.draw(in: screen, from: .zero, operation: .sourceOver, fraction: 1, respectFlipped: true, hints: [.interpolation: NSImageInterpolation.high.rawValue])
         let size = CGSize(width: panel.size.width * scale, height: panel.size.height * scale)
         NSGraphicsContext.saveGraphicsState()
@@ -86,7 +86,7 @@ struct Scene {
     }
 
     /// A plain notebook from the front: the lid, and the deck seen at a slant.
-    private func laptop(top: CGFloat, middle: CGFloat, screenWidth: CGFloat, deck height: CGFloat, label: CGFloat, drawing: Bool = false) {
+    func laptop(top: CGFloat, middle: CGFloat, screenWidth: CGFloat, deck height: CGFloat, label: CGFloat, drawing: Bool = false) {
         let scale = screenWidth / Self.screen.width, bezel = screenWidth * 0.013
         let screen = CGRect(x: middle - screenWidth / 2, y: top + bezel, width: screenWidth, height: Self.screen.height * scale)
         let lid = CGRect(x: screen.minX - bezel, y: top, width: screenWidth + 2 * bezel, height: screen.height + 2.4 * bezel)
@@ -213,7 +213,7 @@ struct Scene {
     }
 
     /// A pointer of our own, white with a dark rim.
-    private func arrow(at tip: CGPoint, _ scale: CGFloat) {
+    func arrow(at tip: CGPoint, _ scale: CGFloat) {
         let path = NSBezierPath()
         for (index, point) in [(0.0, 0.0), (0, 17), (4.6, 13.4), (11.8, 12.2)].enumerated() {
             let place = CGPoint(x: tip.x + point.0 * scale * 1.25, y: tip.y + point.1 * scale * 1.25)
@@ -321,7 +321,7 @@ struct Scene {
         try? image?.representation(using: .png, properties: [:])?.write(to: folder.appending(path: name))
     }
 
-    private static func bitmap(_ size: CGSize, _ scale: CGFloat, _ body: () -> Void) -> NSBitmapImageRep? {
+    static func bitmap(_ size: CGSize, _ scale: CGFloat, _ body: () -> Void) -> NSBitmapImageRep? {
         guard let image = NSBitmapImageRep(bitmapDataPlanes: nil, pixelsWide: Int(size.width * scale), pixelsHigh: Int(size.height * scale),
                                            bitsPerSample: 8, samplesPerPixel: 4, hasAlpha: true, isPlanar: false,
                                            colorSpaceName: .deviceRGB, bytesPerRow: 0, bitsPerPixel: 0),
@@ -336,7 +336,7 @@ struct Scene {
         return image
     }
 
-    private func draw(_ image: NSImage, _ rect: CGRect) {
+    func draw(_ image: NSImage, _ rect: CGRect) {
         image.draw(in: rect, from: .zero, operation: .sourceOver, fraction: 1, respectFlipped: true,
                    hints: [.interpolation: NSImageInterpolation.high.rawValue])
     }
@@ -345,13 +345,13 @@ struct Scene {
         NSColor(white: white, alpha: 1).setFill()
         NSBezierPath(roundedRect: rect, xRadius: radius, yRadius: radius).fill()
     }
-    private func fill(_ rect: CGRect, _ radius: CGFloat, _ white: CGFloat) { Self.fill(rect, radius, white) }
+    func fill(_ rect: CGRect, _ radius: CGFloat, _ white: CGFloat) { Self.fill(rect, radius, white) }
 
     /// From the top down.
     private static func gradient(_ path: NSBezierPath, _ top: CGFloat, _ bottom: CGFloat) {
         NSGradient(starting: NSColor(white: top, alpha: 1), ending: NSColor(white: bottom, alpha: 1))?.draw(in: path, angle: 90)
     }
-    private func gradient(_ path: NSBezierPath, _ top: CGFloat, _ bottom: CGFloat) { Self.gradient(path, top, bottom) }
+    func gradient(_ path: NSBezierPath, _ top: CGFloat, _ bottom: CGFloat) { Self.gradient(path, top, bottom) }
 
     private static func styled(_ string: String, _ size: CGFloat, _ weight: NSFont.Weight, _ white: CGFloat) -> NSAttributedString {
         NSAttributedString(string: string, attributes: [.font: NSFont.systemFont(ofSize: size, weight: weight),
@@ -359,8 +359,8 @@ struct Scene {
     }
 
     /// `at` is the top left, the top middle or the top right.
-    private func text(_ string: String, _ size: CGFloat, _ weight: NSFont.Weight, _ white: CGFloat, at point: CGPoint,
-                      centred: Bool = false, end: Bool = false) {
+    func text(_ string: String, _ size: CGFloat, _ weight: NSFont.Weight, _ white: CGFloat, at point: CGPoint,
+              centred: Bool = false, end: Bool = false) {
         let styled = Self.styled(string, size, weight, white), width = styled.size().width
         styled.draw(at: CGPoint(x: point.x - (centred ? width / 2 : end ? width : 0), y: point.y))
     }
