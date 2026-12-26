@@ -175,7 +175,62 @@ footer{margin-top:64px;padding-top:24px;padding-bottom:48px;border-top:1px solid
 .help a:hover{border-color:#77777c}
 .help b{display:block;margin-bottom:4px}
 .help span{display:block;color:var(--dim);font-size:15px;line-height:1.5}
-@media (max-width:640px){.help{grid-template-columns:1fr}}
+.head{display:flex;align-items:baseline;justify-content:space-between;gap:16px}
+.motion{flex:none;min-height:44px;padding:0 4px;background:none;border:0;color:var(--dim);font:inherit;font-size:14px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.motion:focus-visible{outline:2px solid #fff;border-radius:4px}
+.how{font-size:19px;color:var(--dim)}
+.how b,.tile b{color:var(--text)}
+kbd{display:inline-block;min-width:38px;padding:2px 9px;margin-right:6px;border-radius:8px;background:#f5f5f5;color:#1b1b1c;font:600 19px/1.5 -apple-system,sans-serif;text-align:center}
+.tiles{list-style:none;padding:0;margin:20px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.tile{margin:0;background:var(--tile);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.tile img{border-radius:0}
+.tile p{margin:0;padding:12px 18px 14px;color:var(--dim);font-size:16px;line-height:1.4}
+.tile b{font-size:18px}
+.wide{grid-column:1/-1}
+.more{display:flex;flex-direction:column;justify-content:center}
+.more p{padding:4px 18px}
+.off{display:inline-block;margin-left:6px;padding:1px 9px;border:1px solid #55555a;border-radius:99px;font-size:13px;white-space:nowrap}
+.note{margin-top:14px;color:var(--dim);font-size:14px}
+.demo svg{display:block;width:100%;background:#8a8a8c}
+.edge{fill:#141414}.zone{fill:#2a2a2b;stroke:#3d3d40}.fill{fill:#606063}.ink{fill:#eee}
+.demo text{fill:#f5f5f5;font:600 17px -apple-system,sans-serif;text-anchor:middle}
+.demo .small{font-size:12px}
+.finger{fill:#fff;fill-opacity:.55;stroke:#fff;stroke-width:1.5}
+.stroke{fill:none;stroke:#ddd;stroke-width:4;stroke-linecap:round}
+.t-pause,.a-two{opacity:0}
+.open{margin:20px 0 0;border-radius:16px;overflow:hidden;aspect-ratio:1600/520}
+.shift{position:relative;margin-top:-2.5%}
+.shift img{border-radius:0}
+.panel,.cursor{position:absolute;inset:0;width:100%;height:100%}
+.panel svg{position:absolute;inset:0;width:100%;height:100%}
+.signs{display:grid;overflow:hidden}
+.signs img{transform:scale(1.05)}
+@media (prefers-reduced-motion:no-preference){
+.lvl,.f-slide{animation:slide 5s ease-in-out infinite}
+.f-tap{animation:tap 5s ease-in-out infinite}
+.demo .f-tap{transform-origin:160px 174px}
+.t-play{animation:show 5s infinite}.t-pause{animation:hide 5s infinite}
+.stroke{stroke-dasharray:100 200;animation:draw 6s ease-in-out infinite}
+.f-draw{transform-origin:160px 70px;animation:turn 6s ease-in-out infinite}
+.d-done{animation:done 6s infinite}
+.a-one{animation:show 7s infinite}.a-two{animation:hide 7s infinite}
+.panel{animation:open 7s cubic-bezier(.3,.7,.2,1) infinite}
+.cursor{animation:point 7s ease-in-out infinite}
+.signs img{grid-area:1/1;opacity:0;animation:sign 12.5s infinite}
+.signs img:nth-child(2){animation-delay:2.5s}.signs img:nth-child(3){animation-delay:5s}.signs img:nth-child(4){animation-delay:7.5s}.signs img:nth-child(5){animation-delay:10s}
+}
+.paused *{animation-play-state:paused!important}
+@keyframes slide{0%,10%,95%,100%{transform:translateY(46px)}50%,65%{transform:translateY(-30px)}}
+@keyframes tap{0%,20%,60%,100%{opacity:0;transform:scale(1.5)}32%,42%{opacity:1;transform:scale(1)}}
+@keyframes show{0%,40%{opacity:1}46%,92%{opacity:0}100%{opacity:1}}
+@keyframes hide{0%,40%{opacity:0}46%,92%{opacity:1}100%{opacity:0}}
+@keyframes draw{0%,8%{stroke-dashoffset:100}55%,90%{stroke-dashoffset:0;opacity:1}98%,100%{stroke-dashoffset:0;opacity:0}}
+@keyframes turn{0%,8%{transform:rotate(0);opacity:1}55%{transform:rotate(360deg);opacity:1}62%,100%{transform:rotate(360deg);opacity:0}}
+@keyframes done{0%,60%{opacity:0}68%,90%{opacity:1}98%,100%{opacity:0}}
+@keyframes open{0%,28%{opacity:0;clip-path:inset(0 39.9% 89% 38.9% round 0 0 14px 14px)}31%{opacity:1;clip-path:inset(0 39.9% 89% 38.9% round 0 0 14px 14px)}42%,88%{opacity:1;clip-path:inset(0 30.3% 64.1% 30.3% round 0 0 22px 22px)}94%{opacity:1;clip-path:inset(0 39.9% 89% 38.9% round 0 0 14px 14px)}97%,100%{opacity:0;clip-path:inset(0 39.9% 89% 38.9% round 0 0 14px 14px)}}
+@keyframes point{0%,6%{transform:translate(12%,18%)}24%,34%{transform:translate(-1%,-24%)}46%,82%{transform:none}94%,100%{transform:translate(12%,18%)}}
+@keyframes sign{0%{opacity:0}3%,18%{opacity:1}21%,100%{opacity:0}}
+@media (max-width:640px){.tiles{grid-template-columns:1fr}.help{grid-template-columns:1fr}}
 @media (max-width:480px){.me{flex-direction:column;gap:14px}.top nav{gap:16px}}
 </style>
 </head>
@@ -197,50 +252,42 @@ footer{margin-top:64px;padding-top:24px;padding-bottom:48px;border-top:1px solid
 <figcaption>Hold left Command and slide a finger along the right edge: that is the volume. The pad appears on the screen while you hold the key.</figcaption>
 </figure>
 
-<h2>The trackpad as a control pad</h2>
-<ul>
-<li><strong>Slide an edge</strong> for volume, display brightness or the position in a track. Edges can also do keyboard brightness, scroll, zoom, apps, tabs, desktops or undo.</li>
-<li><strong>Tap a button.</strong> Up to eight, each with an action you choose.</li>
-<li><strong>Draw a shape</strong> you have taught it to run an action, a keyboard shortcut or an Apple Shortcut.</li>
-<li><strong>Per-app layouts</strong> that switch as you change apps.</li>
+<div class="head"><h2>The trackpad as a control pad</h2><button class="motion" type="button" hidden>Pause motion</button></div>
+<p class="how"><kbd>⌘</kbd> <b>Hold the key.</b> Let go, and it is a normal trackpad.</p>
+<ul class="tiles">
+<li class="tile demo"><svg viewBox="0 0 320 200" aria-hidden="true"><rect class="edge" x="8" y="8" width="304" height="184" rx="16"/><rect class="zone" x="14" y="14" width="28" height="142" rx="8"/><rect class="fill" x="14" y="58" width="28" height="98" rx="8"/><rect class="zone" x="278" y="14" width="28" height="142" rx="8"/><clipPath id="strip"><rect x="278" y="14" width="28" height="142" rx="8"/></clipPath><g clip-path="url(#strip)"><rect class="fill lvl" x="278" y="72" width="28" height="142"/></g><rect class="zone" x="48" y="14" width="224" height="142" rx="10"/><g class="ink"><circle cx="28" cy="144" r="3.4"/><path d="M28 136v2.6M28 149.4v2.6M20 144h2.6M33.4 144h2.6M22.3 138.3l1.9 1.9M31.8 147.8l1.9 1.9M22.3 149.7l1.9-1.9M31.8 140.2l1.9-1.9" stroke="#eee" stroke-width="1.6"/><path d="M285 141.5h3.4l4.6-4v13l-4.6-4H285z"/><path d="M296 140a5.500 5.500 0 010 8" fill="none" stroke="#eee" stroke-width="1.6"/></g><rect class="zone btn b0" x="14" y="162" width="94" height="24" rx="8"/><rect class="zone btn b1" x="113" y="162" width="94" height="24" rx="8"/><rect class="zone btn b2" x="212" y="162" width="94" height="24" rx="8"/><g class="ink"><path d="M51 175l9-6v12zM61 175l9-6v12z"/><path d="M150 169l9 6-9 6zM160 169h3v12h-3zm5 0h3v12h-3z"/><path d="M249 169l9 6-9 6zM259 169l9 6-9 6z"/></g><text class="" x="160" y="90">Volume</text><circle class="finger f-slide" cx="292" cy="72" r="11"/></svg><p><b>Slide an edge</b> for volume, brightness and more</p></li>
+<li class="tile demo"><svg viewBox="0 0 320 200" aria-hidden="true"><rect class="edge" x="8" y="8" width="304" height="184" rx="16"/><rect class="zone" x="14" y="14" width="28" height="142" rx="8"/><rect class="fill" x="14" y="58" width="28" height="98" rx="8"/><rect class="zone" x="278" y="14" width="28" height="142" rx="8"/><rect class="fill" x="278" y="72" width="28" height="84" rx="8"/><rect class="zone" x="48" y="14" width="224" height="142" rx="10"/><g class="ink"><circle cx="28" cy="144" r="3.4"/><path d="M28 136v2.6M28 149.4v2.6M20 144h2.6M33.4 144h2.6M22.3 138.3l1.9 1.9M31.8 147.8l1.9 1.9M22.3 149.7l1.9-1.9M31.8 140.2l1.9-1.9" stroke="#eee" stroke-width="1.6"/><path d="M285 141.5h3.4l4.6-4v13l-4.6-4H285z"/><path d="M296 140a5.500 5.500 0 010 8" fill="none" stroke="#eee" stroke-width="1.6"/></g><rect class="zone btn b0" x="14" y="162" width="94" height="24" rx="8"/><rect class="zone btn b1" x="113" y="162" width="94" height="24" rx="8"/><rect class="zone btn b2" x="212" y="162" width="94" height="24" rx="8"/><g class="ink"><path d="M51 175l9-6v12zM61 175l9-6v12z"/><path d="M150 169l9 6-9 6zM160 169h3v12h-3zm5 0h3v12h-3z"/><path d="M249 169l9 6-9 6zM259 169l9 6-9 6z"/></g><g class="ink big"><path class="t-play" d="M147 68l30 17-30 17z"/><path class="t-pause" d="M147 68h10v34h-10zM165 68h10v34h-10z"/></g><circle class="finger f-tap" cx="160" cy="174" r="11"/></svg><p><b>Tap a button</b> up to eight</p></li>
+<li class="tile demo"><svg viewBox="0 0 320 200" aria-hidden="true"><rect class="edge" x="8" y="8" width="304" height="184" rx="16"/><rect class="zone" x="14" y="14" width="28" height="142" rx="8"/><rect class="fill" x="14" y="58" width="28" height="98" rx="8"/><rect class="zone" x="278" y="14" width="28" height="142" rx="8"/><rect class="fill" x="278" y="72" width="28" height="84" rx="8"/><rect class="zone" x="48" y="14" width="224" height="142" rx="10"/><g class="ink"><circle cx="28" cy="144" r="3.4"/><path d="M28 136v2.6M28 149.4v2.6M20 144h2.6M33.4 144h2.6M22.3 138.3l1.9 1.9M31.8 147.8l1.9 1.9M22.3 149.7l1.9-1.9M31.8 140.2l1.9-1.9" stroke="#eee" stroke-width="1.6"/><path d="M285 141.5h3.4l4.6-4v13l-4.6-4H285z"/><path d="M296 140a5.500 5.500 0 010 8" fill="none" stroke="#eee" stroke-width="1.6"/></g><rect class="zone btn b0" x="14" y="162" width="94" height="24" rx="8"/><rect class="zone btn b1" x="113" y="162" width="94" height="24" rx="8"/><rect class="zone btn b2" x="212" y="162" width="94" height="24" rx="8"/><g class="ink"><path d="M51 175l9-6v12zM61 175l9-6v12z"/><path d="M150 169l9 6-9 6zM160 169h3v12h-3zm5 0h3v12h-3z"/><path d="M249 169l9 6-9 6zM259 169l9 6-9 6z"/></g><circle class="stroke" cx="160" cy="70" r="38" pathLength="100"/><text class="d-done" x="160" y="142">Your shortcut</text><g class="f-draw"><circle class="finger" cx="198" cy="70" r="11"/></g></svg><p><b>Draw a shape</b> to run a shortcut</p></li>
+<li class="tile demo"><svg viewBox="0 0 320 200" aria-hidden="true"><rect class="edge" x="8" y="8" width="304" height="184" rx="16"/><rect class="zone" x="14" y="14" width="28" height="142" rx="8"/><rect class="fill" x="14" y="58" width="28" height="98" rx="8"/><rect class="zone" x="278" y="14" width="28" height="142" rx="8"/><rect class="fill" x="278" y="72" width="28" height="84" rx="8"/><rect class="zone" x="48" y="14" width="224" height="142" rx="10"/><g class="ink"><circle cx="28" cy="144" r="3.4"/><path d="M28 136v2.6M28 149.4v2.6M20 144h2.6M33.4 144h2.6M22.3 138.3l1.9 1.9M31.8 147.8l1.9 1.9M22.3 149.7l1.9-1.9M31.8 140.2l1.9-1.9" stroke="#eee" stroke-width="1.6"/><path d="M285 141.5h3.4l4.6-4v13l-4.6-4H285z"/><path d="M296 140a5.500 5.500 0 010 8" fill="none" stroke="#eee" stroke-width="1.6"/></g><rect class="zone btn b0" x="14" y="162" width="94" height="24" rx="8"/><rect class="zone btn b1" x="113" y="162" width="94" height="24" rx="8"/><rect class="zone btn b2" x="212" y="162" width="94" height="24" rx="8"/><g class="a-one"><text class="" x="160" y="90">Music app</text><text class="small" x="61" y="178">Previous</text><text class="small" x="160" y="178">Play</text><text class="small" x="259" y="178">Next</text></g><g class="a-two"><text class="" x="160" y="90">Browser</text><text class="small" x="61" y="178">Back</text><text class="small" x="160" y="178">New tab</text><text class="small" x="259" y="178">Reload</text></g></svg><p><b>Switch apps</b> and the layout follows</p></li>
 </ul>
-<p>Let go of the key and it is a normal trackpad again.</p>
-<figure>
-<img src="images/scene-shape.png" width="1600" height="900" alt="The lower half of the laptop: one finger draws a circle on the trackpad while the left Command key is held, and the same circle shows on the pad on the screen" loading="lazy">
-<figcaption>Drawing a shape in the middle of the trackpad.</figcaption>
-</figure>
 
-<h2>A panel at the MacBook notch</h2>
-<p>Point at the notch to open it. It shows what is playing, with controls, and has:</p>
-<ul>
-<li>a timer you set on a ruler, keep awake and battery</li>
-<li>a shelf for files, and notes</li>
-<li>a terminal with your own shell</li>
-<li>a color picker, and system stats</li>
-<li>downloads, your next meeting, Bluetooth devices and a camera mirror, once you turn them on</li>
-<li>short signs for volume, brightness, charger, Caps Lock, headphones, network, and a microphone or camera in use</li>
+<div class="head"><h2>A panel at the MacBook notch</h2><button class="motion" type="button" hidden>Pause motion</button></div>
+<p class="how"><b>Point at the notch.</b> It opens.</p>
+<div class="open"><div class="shift">
+<img src="images/scene-notch.png" width="1600" height="900" alt="" loading="lazy">
+<div class="panel"><img src="images/scene-player.png" width="1600" height="900" alt="The pointer moves to the notch and the music player opens below it: artwork, song title, position in the track, and previous, pause and next buttons" loading="lazy"><svg viewBox="0 0 1600 900" aria-hidden="true"><path d="M815 283h32v38.500h-32z"/></svg></div>
+<svg class="cursor" viewBox="0 0 1600 900" aria-hidden="true"><path d="M819 288v33l8-7 15-2z" fill="#fff" stroke="#111" stroke-width="1.500"/></svg>
+</div></div>
+<ul class="tiles">
+<li class="tile wide"><div class="signs">
+<img src="images/tiles/sign-charging.webp" width="1080" height="131" alt="Charging, 71%" loading="lazy">
+<img src="images/tiles/sign-offline.webp" width="1080" height="131" alt="Offline" loading="lazy">
+<img src="images/tiles/sign-headphones.webp" width="1080" height="131" alt="Headphones connected" loading="lazy">
+<img src="images/tiles/sign-microphone.webp" width="1080" height="131" alt="Microphone in use" loading="lazy">
+<img src="images/tiles/sign-volume.webp" width="1080" height="131" alt="Volume" loading="lazy">
+</div><p><b>Small signs</b> only when something changes</p></li>
+<li class="tile"><img src="images/tiles/timer.webp" width="1080" height="485" alt="25 minutes set on a ruler, with presets and a Start button" loading="lazy"><p><b>Timer</b></p></li>
+<li class="tile"><img src="images/tiles/shelf.webp" width="1080" height="485" alt="A PDF, a photo and a text file kept in the panel" loading="lazy"><p><b>File shelf</b></p></li>
+<li class="tile"><img src="images/tiles/notes.webp" width="1080" height="485" alt="A list of notes, and a shopping list open beside it" loading="lazy"><p><b>Notes</b></p></li>
+<li class="tile"><img src="images/tiles/terminal.webp" width="1080" height="485" alt="A terminal after listing a folder and running a script" loading="lazy"><p><b>Terminal</b></p></li>
+<li class="tile"><img src="images/tiles/colors.webp" width="1080" height="485" alt="A picked orange with its HEX, RGB and HSL values, and earlier colors" loading="lazy"><p><b>Color picker</b></p></li>
+<li class="tile"><img src="images/tiles/stats.webp" width="1080" height="485" alt="CPU, memory, disk and network" loading="lazy"><p><b>System stats</b></p></li>
+<li class="tile"><img src="images/tiles/downloads.webp" width="1080" height="485" alt="A download at 42% beside two finished files" loading="lazy"><p><b>Downloads</b> <span class="off">Off by default</span></p></li>
+<li class="tile"><img src="images/tiles/meetings.webp" width="1080" height="485" alt="Three meetings, two with a Join button" loading="lazy"><p><b>Next meeting</b> <span class="off">Off by default</span></p></li>
+<li class="tile"><img src="images/tiles/devices.webp" width="1080" height="485" alt="Battery levels of headphones, a keyboard and a mouse" loading="lazy"><p><b>Device batteries</b> <span class="off">Off by default</span></p></li>
+<li class="tile more"><p><b>Also inside</b></p><p>Keep awake<br>Battery<br>Camera mirror <span class="off">Off by default</span></p><p><b>Every part has its own switch.</b></p></li>
 </ul>
-<p>Every part has its own switch, and ready-made sets choose them for you.</p>
-<figure>
-<img src="images/scene-notch.png" width="1600" height="900" alt="The top of the screen with the panel closed: the notch in the middle of the menu bar, a little wider while music plays, with small artwork and a progress ring on its left and moving bars on its right" loading="lazy">
-<figcaption>Closed, while music plays.</figcaption>
-</figure>
-<figure>
-<img src="images/scene-player.png" width="1600" height="900" alt="The top of the screen with the panel open below the notch, showing the music player: artwork, song title, position in the track, and previous, pause and next buttons" loading="lazy">
-<figcaption>The open panel while music plays.</figcaption>
-</figure>
-<figure>
-<img src="images/scene-timer.png" width="1600" height="900" alt="The timer in the panel below the notch: 25 minutes set on a ruler, the time it ends, four presets and a Start button" loading="lazy">
-<figcaption>The timer.</figcaption>
-</figure>
-<figure>
-<img src="images/scene-shelf.png" width="1600" height="900" alt="The shelf in the panel below the notch, holding a PDF, a photo and a text file" loading="lazy">
-<figcaption>The shelf keeps references to files, not copies.</figcaption>
-</figure>
-<figure>
-<img src="images/scene-terminal.png" width="1600" height="900" alt="The terminal in the wider panel below the notch, after listing a folder and running a script" loading="lazy">
-<figcaption>The terminal. The laptop, the screen and the content in these pictures are made up.</figcaption>
-</figure>
+<p class="note">The laptop, screens and content in these pictures are made up.</p>
 
 <h2>Requirements</h2>
 <ul>
@@ -306,5 +353,8 @@ scripts/install.sh</code></pre>
 <p>Padlark is released under the MIT License and includes mediaremote-adapter, copyright (c) 2025 Jonas van den Berg and contributors, under the BSD 3-Clause License.</p>
 <p>Padlark is an independent project, not affiliated with or endorsed by Apple Inc. Mac, MacBook, macOS, Magic Trackpad and Dynamic Island are trademarks of Apple Inc., registered in the U.S. and other countries and regions.</p>
 </footer>
+<script>
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){const b=document.querySelectorAll('.motion');b.forEach(x=>{x.hidden=false;x.onclick=()=>{const p=document.body.classList.toggle('paused');b.forEach(y=>y.textContent=p?'Play motion':'Pause motion')}})}
+</script>
 </body>
 </html>
