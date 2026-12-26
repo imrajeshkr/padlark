@@ -4,7 +4,7 @@ Padlark is a free, open source macOS menu bar app that turns the MacBook trackpa
 
 Let go of the key and the trackpad is a normal trackpad again.
 
-![The control pad on screen: brightness on the left edge, volume at 60% under a finger on the right edge, and Previous, Play/Pause and Next buttons along the bottom](docs/images/pad.png)
+![A laptop from the front. The left Command key is held and a finger is on the right edge of the trackpad; on the screen, a picture of the trackpad low in the middle shows Volume 60%, and the music player hangs open from the notch at the top](docs/images/hero.png)
 
 > **This is new.** It was built and tested on one Mac: Apple silicon, macOS 27.3. Drawn shapes and per-app layouts have automated tests, but little real use so far. Padlark relies on private Apple frameworks, so a macOS update can break it.
 
@@ -24,15 +24,15 @@ Each app can have its own layout, which switches as you change apps. There are t
 
 Two-finger scrolling, clicks and keyboard shortcuts that use the same key keep working while you hold it.
 
-![A circle drawn with one finger in the middle of the control pad](docs/images/shape.png)
+![The lower half of the laptop: one finger draws a circle on the trackpad while the left Command key is held, and the same circle shows on the pad on the screen](docs/images/scene-shape.png)
 
 ### Island: a panel at the MacBook notch
 
 Closed, it is the size of the notch and grows a little to show what is going on. Move the pointer there or click to open it. On a Mac without a notch it is a small black pill at the top of the screen.
 
-![The closed notch while music plays: small artwork with a progress ring on the left and moving bars on the right](docs/images/notch.png)
+![The top of the screen with the panel closed: the notch in the middle of the menu bar, a little wider while music plays, with small artwork and a progress ring on its left and moving bars on its right](docs/images/scene-notch.png)
 
-![The open panel with the music player: artwork, song title, position in the track, and previous, pause and next buttons](docs/images/player.png)
+![The top of the screen with the panel open below the notch, showing the music player: artwork, song title, position in the track, and previous, pause and next buttons](docs/images/scene-player.png)
 
 - **Music:** what is playing, with artwork, a scrubber and controls, whichever app or browser tab it comes from, as long as that app reports it to macOS.
 - **Timer:** drag a ruler, tap a preset or type a number, from 1 minute to 3 hours.
@@ -47,13 +47,13 @@ Closed, it is the size of the notch and grows a little to show what is going on.
 
 Every one of these has its own switch, and the whole Island can be turned off. Ready-made sets (Everyday, Developer, Minimal, Student, Designer) choose the switches for you, show what they would change first, and can be undone.
 
-![The timer: 25 minutes set on a ruler, the time it ends, four presets and a Start button](docs/images/timer.png)
+![The timer in the panel below the notch: 25 minutes set on a ruler, the time it ends, four presets and a Start button](docs/images/scene-timer.png)
 
-![The shelf in the open panel, holding a PDF, a photo and a text file](docs/images/shelf.png)
+![The shelf in the panel below the notch, holding a PDF, a photo and a text file](docs/images/scene-shelf.png)
 
-![The terminal in the open panel, after listing a folder and running a script](docs/images/terminal.png)
+![The terminal in the wider panel below the notch, after listing a folder and running a script](docs/images/scene-terminal.png)
 
-The pictures are drawn by the app itself with made-up content (`Padlark --render-docs <folder>`).
+In the pictures, Padlark's parts are its real views in their real places and proportions. The laptop, the screen around them and the content are made up (`Padlark --render-docs <folder>`).
 
 ## Requirements
 
