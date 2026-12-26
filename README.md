@@ -6,7 +6,9 @@ Let go of the key and the trackpad is a normal trackpad again.
 
 **[Download Padlark for Mac](https://github.com/imrajeshkr/padlark/releases/latest/download/Padlark.dmg)** (Apple silicon, macOS 14 or later). Then follow the [four install steps](#install).
 
-![A laptop from the front. The left Command key is held and a finger is on the right edge of the trackpad; on the screen, a picture of the trackpad low in the middle shows Volume 60%, and the music player hangs open from the notch at the top](docs/images/hero.png)
+[![Watch the one minute film: two hands on a laptop, one holding the Command key, one sliding along the edge of the trackpad while the screen shows Volume 83%](docs/images/film.jpg)](https://imrajeshkr.github.io/padlark/#film)
+
+*Watch the film (one minute, with sound).*
 
 > **This is new.** It was built and tested on one Mac: Apple silicon, macOS 27.3. Drawn shapes and per-app layouts have automated tests, but little real use so far. Padlark relies on private Apple frameworks, so a macOS update can break it.
 

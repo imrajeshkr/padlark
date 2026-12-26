@@ -137,6 +137,19 @@
  ]
 }
 </script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "VideoObject",
+ "name": "Padlark: control your Mac from the trackpad and the notch",
+ "description": "A one minute film showing Padlark's trackpad control pad and its panel at the MacBook notch.",
+ "thumbnailUrl": "https://imrajeshkr.github.io/padlark/images/film.jpg",
+ "contentUrl": "https://imrajeshkr.github.io/padlark/padlark-film.mp4",
+ "uploadDate": "2026-12-27T00:00:00+05:30",
+ "duration": "PT59S",
+ "transcript": "Your trackpad moves the pointer. It could do a lot more. This is Padlark. Hold one key, and the trackpad becomes a control pad. Slide the right edge for volume. The left edge for brightness. Tap to pause. Tap to skip. Or draw a shape, and run your own shortcut. Let go, and it's a normal trackpad again. Now look up. That notch? It can do things too. Point at it, and your music opens. Set a timer. Drop in a file, and drag it out later. Jot a note. Even run a command. And when something changes, like your charger or your headphones, it shows you a small sign. Then it gets out of the way. Padlark is free, and open source. Find it on GitHub."
+}
+</script>
 <style>
 :root{color-scheme:dark;--bg:#1b1b1c;--tile:#29292b;--line:#3b3b3e;--text:#f5f5f5;--dim:#b4b4b8}
 *{box-sizing:border-box}
@@ -156,6 +169,7 @@ a:focus-visible{outline:2px solid #fff;outline-offset:3px;border-radius:4px}
 .button{display:inline-block;margin:10px 0 0;padding:12px 22px;border-radius:12px;background:#f5f5f5;color:#1b1b1c;font-weight:600;text-decoration:none}
 figure{margin:40px 0}
 img{display:block;width:100%;height:auto;border-radius:12px}
+video{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:12px;background:#111}
 figcaption,footer{color:var(--dim);font-size:14px}
 figcaption{margin-top:10px}
 li{margin:0 0 8px}
@@ -253,9 +267,12 @@ kbd{display:inline-block;min-width:38px;padding:2px 9px;margin-right:6px;border-
 <p class="lead">Padlark is a free, open source menu bar app for macOS. Hold a key and the MacBook trackpad becomes a control pad for volume, brightness and music. It also adds a panel at the notch with a music player, a timer, files, notes and a terminal.</p>
 <p class="get"><a class="button" href="https://github.com/imrajeshkr/padlark/releases/latest/download/Padlark.dmg">Download for Mac</a> <a href="#install">How to install</a> <a href="https://github.com/imrajeshkr/padlark">Source on GitHub</a></p>
 
-<figure>
-<img src="images/hero.png" width="2560" height="1440" alt="A laptop from the front. The left Command key is held and a finger is on the right edge of the trackpad; on the screen, a picture of the trackpad low in the middle shows Volume 60%, and the music player hangs open from the notch at the top">
-<figcaption>Hold left Command and slide a finger along the right edge: that is the volume. The pad appears on the screen while you hold the key.</figcaption>
+<figure class="film" id="film">
+<video controls playsinline preload="none" poster="images/film.jpg" width="1920" height="1080" aria-label="A one minute film about Padlark, narrated and with captions">
+<source src="padlark-film.mp4" type="video/mp4">
+<a href="padlark-film.mp4">Watch the film</a>
+</video>
+<figcaption>Padlark in one minute, with sound. The laptop and hands are drawn.</figcaption>
 </figure>
 
 <div class="head"><h2>The trackpad as a control pad</h2><button class="motion" type="button" hidden>Pause motion</button></div>
