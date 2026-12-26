@@ -72,12 +72,14 @@ In the pictures, Padlark's parts are its real views in their real places and pro
 3. Open the Terminal app, paste this line and press Return:
 
    ```sh
-   xattr -dr com.apple.quarantine /Applications/Padlark.app
+   xattr -dr com.apple.quarantine /Applications/Padlark.app && open /Applications/Padlark.app
    ```
 
-4. Open Padlark from Applications and allow **Accessibility** when it asks. Its icon appears in the menu bar.
+   The Terminal shows no message. Padlark opens, and its icon appears in the menu bar.
 
-**What step 3 does.** macOS blocks apps that Apple has not checked, and that check needs a paid developer account, which Padlark does not have. The line removes the "downloaded" mark from this one app, so macOS opens it and its music part can load. It changes nothing else. Run it only if you trust this project. The code is all here, and you can build the app yourself instead.
+4. Allow **Accessibility** when Padlark asks.
+
+**What step 3 does.** macOS blocks apps that Apple has not checked, and that check needs a paid developer account, which Padlark does not have. The line removes the "downloaded" mark from this one app, so macOS opens it and its music part can load. Then it opens Padlark. It changes nothing else. Run it only if you trust this project. The code is all here, and you can build the app yourself instead.
 
 If you saw "Padlark Not Opened", click **Done**, then do step 3. To update, quit Padlark and repeat the steps with the new download.
 

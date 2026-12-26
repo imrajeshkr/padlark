@@ -165,7 +165,7 @@ a:focus-visible{outline:2px solid #fff;outline-offset:3px;border-radius:4px}
 .get{display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px}
 .get a:not(.button){min-height:44px;display:inline-flex;align-items:center;margin-top:10px}
 .steps li{margin-bottom:14px}
-.steps pre{margin:10px 0 0}
+.steps pre{margin:10px 0;white-space:pre-wrap}
 .button{display:inline-block;margin:10px 0 0;padding:12px 22px;border-radius:12px;background:#f5f5f5;color:#1b1b1c;font-weight:600;text-decoration:none}
 figure{margin:40px 0}
 img{display:block;width:100%;height:auto;border-radius:12px}
@@ -323,8 +323,9 @@ kbd{display:inline-block;min-width:38px;padding:2px 9px;margin-right:6px;border-
 <li><a href="https://github.com/imrajeshkr/padlark/releases/latest/download/Padlark.dmg"><strong>Download Padlark</strong></a> and open the file.</li>
 <li><strong>Drag Padlark</strong> onto Applications.</li>
 <li>Open the Terminal app, <strong>paste this line</strong> and press Return:
-<pre><code>xattr -dr com.apple.quarantine /Applications/Padlark.app</code></pre></li>
-<li><strong>Open Padlark</strong> and allow Accessibility when it asks.</li>
+<pre><code>xattr -dr com.apple.quarantine /Applications/Padlark.app &amp;&amp; open /Applications/Padlark.app</code></pre>
+The Terminal shows no message. Padlark opens, and its icon appears in the menu bar.</li>
+<li><strong>Allow Accessibility</strong> when Padlark asks.</li>
 </ol>
 <p><strong>Why step 3?</strong> macOS blocks apps that Apple has not checked, and that check needs a paid developer account. The line removes the "downloaded" mark from Padlark only, so it opens and its music part can load. Use it only if you trust this project.</p>
 <p>Prefer to build it yourself? With Xcode installed, follow <a href="https://github.com/imrajeshkr/padlark#build-from-source">the steps on GitHub</a>.</p>
