@@ -10,6 +10,7 @@ mkdir -p "$version/Resources"
 xcrun clang -dynamiclib -fobjc-arc -fvisibility=default -arch arm64 -arch arm64e -I include -I src \
     src/adapter/*.m src/private/MediaRemote.m src/utility/*.m \
     -framework Foundation -framework AppKit -framework ImageIO -framework UniformTypeIdentifiers \
+    -install_name @rpath/MediaRemoteAdapter.framework/Versions/A/MediaRemoteAdapter \
     -o "$version/MediaRemoteAdapter"
 cat > "$version/Resources/Info.plist" <<PLIST
 <?xml version="1.0" encoding="UTF-8"?>
