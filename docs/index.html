@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Padlark: control your Mac from the trackpad and the notch</title>
+<meta name="description" content="Free, open source macOS menu bar app. Hold a key and the MacBook trackpad controls volume, brightness and music. Adds a panel at the notch with a player, timer, files and terminal.">
+<link rel="canonical" href="https://imrajeshkr.github.io/padlark/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Padlark">
+<meta property="og:title" content="Padlark: control your Mac from the trackpad and the notch">
+<meta property="og:description" content="Free, open source macOS menu bar app. Hold a key and the MacBook trackpad controls volume, brightness and music. Adds a panel at the notch with a player, timer, files and terminal.">
+<meta property="og:url" content="https://imrajeshkr.github.io/padlark/">
+<meta property="og:image" content="https://imrajeshkr.github.io/padlark/images/social.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="A graphite trackpad with volume and brightness edges, and a black panel at a MacBook notch">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1b1b1c">
+<link rel="icon" href="data:,">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "SoftwareApplication",
+ "name": "Padlark",
+ "description": "Free, open source macOS menu bar app. Hold a key and the MacBook trackpad controls volume, brightness and music. Adds a panel at the notch with a player, timer, files and terminal.",
+ "url": "https://imrajeshkr.github.io/padlark/",
+ "image": "https://imrajeshkr.github.io/padlark/images/social.png",
+ "sameAs": "https://github.com/imrajeshkr/padlark",
+ "applicationCategory": "UtilitiesApplication",
+ "operatingSystem": "macOS 14 or later",
+ "processorRequirements": "Apple silicon",
+ "isAccessibleForFree": true,
+ "license": "https://opensource.org/license/mit",
+ "offers": {
+  "@type": "Offer",
+  "price": "0",
+  "priceCurrency": "USD"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Can I control volume and brightness from the MacBook trackpad?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. With Padlark, hold left Command and slide along the right edge for volume or the left edge for brightness."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Is there a Dynamic Island for Mac?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Not from Apple. Dynamic Island is an iPhone feature. Padlark puts a panel at the MacBook notch, with music, a timer, files, notes, a terminal and short signs."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Does it work on a Mac without a notch?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "It is built to: the panel becomes a small black pill at the top centre of the screen. This has not been tried on such a Mac yet. The control pad does not depend on the notch."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Does it work with a Magic Trackpad?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "It is written to, and picks up trackpads as they connect. It has not been confirmed on one yet."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Do scrolling, clicking and shortcuts still work while I hold the key?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. Two-finger scrolling and clicks work, and pressing another key, such as C for Copy, turns the pad off until you let go."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can I use a key other than Command?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes: Command, Option, Control, Shift or fn, left, right or either side, or several together."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Why does it need the Accessibility permission?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "To notice the key you hold, keep the pointer still and press shortcuts for you. The pad cannot work without it."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Is Padlark on the Mac App Store or Homebrew?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. It uses private Apple interfaces, which the App Store does not allow, and there is no notarized download yet. You build it from source."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Does it send any data anywhere?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. Padlark makes no network requests. Programs you run in its terminal are your own and may use the network."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Is it free?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. It is free and open source, with nothing to buy."
+   }
+  }
+ ]
+}
+</script>
+<style>
+:root{color-scheme:dark;--bg:#1b1b1c;--tile:#29292b;--line:#3b3b3e;--text:#f5f5f5;--dim:#b4b4b8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main,footer{max-width:760px;margin:auto;padding:0 24px}
+h1{font-size:clamp(34px,7vw,52px);line-height:1.1;letter-spacing:-.02em;margin:72px 0 16px}
+h2{font-size:26px;margin:56px 0 12px}
+h3{font-size:18px;margin:26px 0 4px}
+p{margin:0 0 14px}
+.lead{font-size:20px;color:var(--dim)}
+a{color:var(--text);text-underline-offset:3px}
+a:focus-visible{outline:2px solid #fff;outline-offset:3px;border-radius:4px}
+.button{display:inline-block;margin:10px 0 0;padding:12px 22px;border-radius:12px;background:#f5f5f5;color:#1b1b1c;font-weight:600;text-decoration:none}
+figure{margin:40px 0}
+img{display:block;width:100%;height:auto;border-radius:12px}
+figcaption,footer{color:var(--dim);font-size:14px}
+figcaption{margin-top:10px}
+li{margin:0 0 8px}
+ul,ol{padding-left:22px}
+pre{overflow-x:auto;background:var(--tile);border:1px solid var(--line);border-radius:12px;padding:16px;font-size:14px}
+code{font-family:ui-monospace,Menlo,monospace}
+footer{margin-top:64px;padding-top:24px;padding-bottom:48px;border-top:1px solid var(--line)}
+</style>
+</head>
+<body>
+<main>
+<h1>Control your Mac from the trackpad and the notch</h1>
+<p class="lead">Padlark is a free, open source menu bar app for macOS. Hold a key and the MacBook trackpad becomes a control pad for volume, brightness and music. It also adds a panel at the notch with a music player, a timer, files, notes and a terminal.</p>
+<p><a class="button" href="https://github.com/imrajeshkr/padlark">Get the source on GitHub</a></p>
+
+<figure>
+<img src="images/pad.png" width="1408" height="928" alt="The control pad on screen: brightness on the left edge, volume at 60% under a finger on the right edge, and Previous, Play/Pause and Next buttons along the bottom">
+<figcaption>The default layout. Sliding along the bottom moves the position in the track.</figcaption>
+</figure>
+
+<h2>The trackpad as a control pad</h2>
+<ul>
+<li><strong>Slide an edge</strong> for volume, display brightness or the position in a track. Edges can also do keyboard brightness, scroll, zoom, apps, tabs, desktops or undo.</li>
+<li><strong>Tap a button.</strong> Up to eight, each with an action you choose.</li>
+<li><strong>Draw a shape</strong> you have taught it to run an action, a keyboard shortcut or an Apple Shortcut.</li>
+<li><strong>Per-app layouts</strong> that switch as you change apps.</li>
+</ul>
+<p>Let go of the key and it is a normal trackpad again.</p>
+
+<h2>A panel at the MacBook notch</h2>
+<p>Point at the notch to open it. It shows what is playing, with controls, and has:</p>
+<ul>
+<li>a timer you set on a ruler, keep awake and battery</li>
+<li>a shelf for files, and notes</li>
+<li>a terminal with your own shell</li>
+<li>a color picker, and system stats</li>
+<li>downloads, your next meeting, Bluetooth devices and a camera mirror, once you turn them on</li>
+<li>short signs for volume, brightness, charger, Caps Lock, headphones, network, and a microphone or camera in use</li>
+</ul>
+<p>Every part has its own switch, and ready-made sets choose them for you.</p>
+<figure>
+<img src="images/player.png" width="1120" height="460" alt="The open panel with the music player: artwork, song title, position in the track, and previous, pause and next buttons" loading="lazy">
+<figcaption>The open panel while music plays.</figcaption>
+</figure>
+<figure>
+<img src="images/timer.png" width="1120" height="460" alt="The timer: 25 minutes set on a ruler, the time it ends, four presets and a Start button" loading="lazy">
+<figcaption>The timer.</figcaption>
+</figure>
+<figure>
+<img src="images/shelf.png" width="1120" height="460" alt="The shelf in the open panel, holding a PDF, a photo and a text file" loading="lazy">
+<figcaption>The shelf keeps references to files, not copies.</figcaption>
+</figure>
+<figure>
+<img src="images/terminal.png" width="1400" height="460" alt="The terminal in the open panel, after listing a folder and running a script" loading="lazy">
+<figcaption>The terminal. All pictures use made-up content.</figcaption>
+</figure>
+
+<h2>Requirements</h2>
+<ul>
+<li>A Mac with Apple silicon.</li>
+<li>Built for macOS 14 or later. So far run only on macOS 27.3, on one Mac.</li>
+<li>Xcode, because you build it from source.</li>
+</ul>
+
+<h2>Install</h2>
+<pre><code>git clone https://github.com/imrajeshkr/padlark.git
+cd padlark
+scripts/install.sh</code></pre>
+<p>The <a href="https://github.com/imrajeshkr/padlark#readme">README</a> explains each permission and how to keep it between rebuilds.</p>
+
+<h2>Know before you install</h2>
+<ul>
+<li>It is new, and was built and tested on one Mac: Apple silicon, macOS 27.3.</li>
+<li>Drawn shapes and per-app layouts have automated tests, but little real use so far.</li>
+<li>It relies on private Apple frameworks. That is why it is not in the Mac App Store, and why a macOS update may break it.</li>
+</ul>
+
+<h2>Questions</h2>
+<h3>Can I control volume and brightness from the MacBook trackpad?</h3>
+<p>Yes. With Padlark, hold left Command and slide along the right edge for volume or the left edge for brightness.</p>
+<h3>Is there a Dynamic Island for Mac?</h3>
+<p>Not from Apple. Dynamic Island is an iPhone feature. Padlark puts a panel at the MacBook notch, with music, a timer, files, notes, a terminal and short signs.</p>
+<h3>Does it work on a Mac without a notch?</h3>
+<p>It is built to: the panel becomes a small black pill at the top centre of the screen. This has not been tried on such a Mac yet. The control pad does not depend on the notch.</p>
+<h3>Does it work with a Magic Trackpad?</h3>
+<p>It is written to, and picks up trackpads as they connect. It has not been confirmed on one yet.</p>
+<h3>Do scrolling, clicking and shortcuts still work while I hold the key?</h3>
+<p>Yes. Two-finger scrolling and clicks work, and pressing another key, such as C for Copy, turns the pad off until you let go.</p>
+<h3>Can I use a key other than Command?</h3>
+<p>Yes: Command, Option, Control, Shift or fn, left, right or either side, or several together.</p>
+<h3>Why does it need the Accessibility permission?</h3>
+<p>To notice the key you hold, keep the pointer still and press shortcuts for you. The pad cannot work without it.</p>
+<h3>Is Padlark on the Mac App Store or Homebrew?</h3>
+<p>No. It uses private Apple interfaces, which the App Store does not allow, and there is no notarized download yet. You build it from source.</p>
+<h3>Does it send any data anywhere?</h3>
+<p>No. Padlark makes no network requests. Programs you run in its terminal are your own and may use the network.</p>
+<h3>Is it free?</h3>
+<p>Yes. It is free and open source, with nothing to buy.</p>
+</main>
+<footer>
+<p>Padlark is released under the MIT License and includes mediaremote-adapter, copyright (c) 2025 Jonas van den Berg and contributors, under the BSD 3-Clause License.</p>
+<p>Padlark is an independent project, not affiliated with or endorsed by Apple Inc. Mac, MacBook, macOS, Magic Trackpad and Dynamic Island are trademarks of Apple Inc., registered in the U.S. and other countries and regions.</p>
+</footer>
+</body>
+</html>

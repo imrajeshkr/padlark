@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://imrajeshkr.github.io/padlark/sitemap.xml
