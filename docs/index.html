@@ -31,6 +31,8 @@
  "applicationCategory": "UtilitiesApplication",
  "operatingSystem": "macOS 14 or later",
  "processorRequirements": "Apple silicon",
+ "downloadUrl": "https://github.com/imrajeshkr/padlark/releases/latest/download/Padlark.dmg",
+ "softwareVersion": "1.0",
  "isAccessibleForFree": true,
  "license": "https://opensource.org/license/mit",
  "author": {
@@ -113,7 +115,7 @@
    "name": "Is Padlark on the Mac App Store or Homebrew?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "No. It uses private Apple interfaces, which the App Store does not allow, and there is no notarized download yet. You build it from source."
+    "text": "No. It uses private Apple interfaces, which the App Store does not allow, and Apple has not checked it, which needs a paid developer account. Download it from GitHub, or build it from source."
    }
   },
   {
@@ -147,6 +149,10 @@ p{margin:0 0 14px}
 .lead{font-size:20px;color:var(--dim)}
 a{color:var(--text);text-underline-offset:3px}
 a:focus-visible{outline:2px solid #fff;outline-offset:3px;border-radius:4px}
+.get{display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px}
+.get a:not(.button){min-height:44px;display:inline-flex;align-items:center;margin-top:10px}
+.steps li{margin-bottom:14px}
+.steps pre{margin:10px 0 0}
 .button{display:inline-block;margin:10px 0 0;padding:12px 22px;border-radius:12px;background:#f5f5f5;color:#1b1b1c;font-weight:600;text-decoration:none}
 figure{margin:40px 0}
 img{display:block;width:100%;height:auto;border-radius:12px}
@@ -245,7 +251,7 @@ kbd{display:inline-block;min-width:38px;padding:2px 9px;margin-right:6px;border-
 <main id="top">
 <h1>Control your Mac from the trackpad and the notch</h1>
 <p class="lead">Padlark is a free, open source menu bar app for macOS. Hold a key and the MacBook trackpad becomes a control pad for volume, brightness and music. It also adds a panel at the notch with a music player, a timer, files, notes and a terminal.</p>
-<p><a class="button" href="https://github.com/imrajeshkr/padlark">Get the source on GitHub</a></p>
+<p class="get"><a class="button" href="https://github.com/imrajeshkr/padlark/releases/latest/download/Padlark.dmg">Download for Mac</a> <a href="#install">How to install</a> <a href="https://github.com/imrajeshkr/padlark">Source on GitHub</a></p>
 
 <figure>
 <img src="images/hero.png" width="2560" height="1440" alt="A laptop from the front. The left Command key is held and a finger is on the right edge of the trackpad; on the screen, a picture of the trackpad low in the middle shows Volume 60%, and the music player hangs open from the notch at the top">
@@ -293,14 +299,18 @@ kbd{display:inline-block;min-width:38px;padding:2px 9px;margin-right:6px;border-
 <ul>
 <li>A Mac with Apple silicon.</li>
 <li>Built for macOS 14 or later. So far run only on macOS 27.3, on one Mac.</li>
-<li>Xcode, because you build it from source.</li>
 </ul>
 
-<h2>Install</h2>
-<pre><code>git clone https://github.com/imrajeshkr/padlark.git
-cd padlark
-scripts/install.sh</code></pre>
-<p>The <a href="https://github.com/imrajeshkr/padlark#readme">README</a> explains each permission and how to keep it between rebuilds.</p>
+<h2 id="install">Install</h2>
+<ol class="steps">
+<li><a href="https://github.com/imrajeshkr/padlark/releases/latest/download/Padlark.dmg"><strong>Download Padlark</strong></a> and open the file.</li>
+<li><strong>Drag Padlark</strong> onto Applications.</li>
+<li>Open the Terminal app, <strong>paste this line</strong> and press Return:
+<pre><code>xattr -dr com.apple.quarantine /Applications/Padlark.app</code></pre></li>
+<li><strong>Open Padlark</strong> and allow Accessibility when it asks.</li>
+</ol>
+<p><strong>Why step 3?</strong> macOS blocks apps that Apple has not checked, and that check needs a paid developer account. The line removes the "downloaded" mark from Padlark only, so it opens and its music part can load. Use it only if you trust this project.</p>
+<p>Prefer to build it yourself? With Xcode installed, follow <a href="https://github.com/imrajeshkr/padlark#build-from-source">the steps on GitHub</a>.</p>
 
 <h2>Know before you install</h2>
 <ul>
@@ -325,7 +335,7 @@ scripts/install.sh</code></pre>
 <h3>Why does it need the Accessibility permission?</h3>
 <p>To notice the key you hold, keep the pointer still and press shortcuts for you. The pad cannot work without it.</p>
 <h3>Is Padlark on the Mac App Store or Homebrew?</h3>
-<p>No. It uses private Apple interfaces, which the App Store does not allow, and there is no notarized download yet. You build it from source.</p>
+<p>No. It uses private Apple interfaces, which the App Store does not allow, and Apple has not checked it, which needs a paid developer account. Download it from GitHub, or build it from source.</p>
 <h3>Does it send any data anywhere?</h3>
 <p>No. Padlark makes no network requests. Programs you run in its terminal are your own and may use the network.</p>
 <h3>Is it free?</h3>

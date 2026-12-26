@@ -4,6 +4,8 @@ Padlark is a free, open source macOS menu bar app that turns the MacBook trackpa
 
 Let go of the key and the trackpad is a normal trackpad again.
 
+**[Download Padlark for Mac](https://github.com/imrajeshkr/padlark/releases/latest/download/Padlark.dmg)** (Apple silicon, macOS 14 or later). Then follow the [four install steps](#install).
+
 ![A laptop from the front. The left Command key is held and a finger is on the right edge of the trackpad; on the screen, a picture of the trackpad low in the middle shows Volume 60%, and the music player hangs open from the notch at the top](docs/images/hero.png)
 
 > **This is new.** It was built and tested on one Mac: Apple silicon, macOS 27.3. Drawn shapes and per-app layouts have automated tests, but little real use so far. Padlark relies on private Apple frameworks, so a macOS update can break it.
@@ -59,9 +61,25 @@ In the pictures, Padlark's parts are its real views in their real places and pro
 
 - A Mac with Apple silicon and a built-in trackpad or Magic Trackpad. Intel Macs are not supported: the music part is built for Apple silicon only.
 - macOS 14 or later is the build target. It has only been run on macOS 27.3, on one Mac.
-- Xcode, to build it. It has only been built with Xcode 27.3, and an older one may not be able to. The package needs Swift 6.0 or later.
+- Xcode, only if you build it yourself. It has only been built with Xcode 27.3, and an older one may not be able to. The package needs Swift 6.0 or later.
 
-## Build and install from source
+## Install
+
+1. [Download Padlark.dmg](https://github.com/imrajeshkr/padlark/releases/latest/download/Padlark.dmg) and open it.
+2. Drag **Padlark** onto **Applications**.
+3. Open the Terminal app, paste this line and press Return:
+
+   ```sh
+   xattr -dr com.apple.quarantine /Applications/Padlark.app
+   ```
+
+4. Open Padlark from Applications and allow **Accessibility** when it asks. Its icon appears in the menu bar.
+
+**What step 3 does.** macOS blocks apps that Apple has not checked, and that check needs a paid developer account, which Padlark does not have. The line removes the "downloaded" mark from this one app, so macOS opens it and its music part can load. It changes nothing else. Run it only if you trust this project. The code is all here, and you can build the app yourself instead.
+
+If you saw "Padlark Not Opened", click **Done**, then do step 3. To update, quit Padlark and repeat the steps with the new download.
+
+## Build from source
 
 ```sh
 git clone https://github.com/imrajeshkr/padlark.git
@@ -70,8 +88,6 @@ scripts/install.sh
 ```
 
 The script builds the app, signs it, copies it to `/Applications/Padlark.app` and opens it. Padlark appears in the menu bar and has no Dock icon.
-
-There is no ready-made download yet, because the app is not notarized by Apple.
 
 **Keep permissions between rebuilds.** Without a signing certificate the script signs the app "ad hoc". That works, but macOS then sees each rebuild as a new app, and you must remove Padlark from the lists in System Settings > Privacy & Security and grant its permissions again. If you plan to rebuild, make a certificate once:
 
@@ -155,7 +171,7 @@ Yes: Command, Option, Control, Shift or fn, left, right or either side, or sever
 To notice the key you hold, keep the pointer still and press shortcuts for you. The pad cannot work without it.
 
 ### Is Padlark on the Mac App Store or Homebrew?
-No. It uses private Apple interfaces, which the App Store does not allow, and there is no notarized download yet. You build it from source.
+No. It uses private Apple interfaces, which the App Store does not allow, and Apple has not checked it, which needs a paid developer account. Download it from GitHub, or build it from source.
 
 ### Does it send any data anywhere?
 No. Padlark makes no network requests. Programs you run in its terminal are your own and may use the network.
